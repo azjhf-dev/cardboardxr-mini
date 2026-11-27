@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pocket Vision XR — the $5 Apple Vision Pro, for your iPhone</title>
+<meta name="description" content="A mini project site for iPhone 15 Pro Max about CardboardXR: open-source phone VR with 6DoF room tracking, AI hand tracking and passthrough. Includes a mini VR taste that runs in Safari.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥽</text></svg>">
+<style>
+:root{
+  --bg:#05070d; --bg2:#0a0f1c; --card:#0d1424; --line:#1c2740;
+  --txt:#e9eef8; --mut:#8b96ad; --cy:#6ee7ff; --vi:#a78bfa; --gd:#ffd166;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  padding-left:var(--sal);padding-right:var(--sar);
+}
+a{color:var(--cy);text-decoration:none}
+a:active{opacity:.7}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+header.hero{
+  padding:calc(var(--sat) + 46px) 0 26px;text-align:center;
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(110,231,255,.16), transparent 55%),
+    radial-gradient(90% 70% at 85% 10%, rgba(167,139,250,.14), transparent 60%),
+    var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.badge{display:inline-block;font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--cy);
+  border:1px solid rgba(110,231,255,.35);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,8.6vw,44px);line-height:1.08;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(92deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:16px;max-width:34em;margin:0 auto 22px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;
+  border-radius:14px;padding:13px 20px;border:1px solid var(--line);color:var(--txt);background:var(--card)}
+.btn.primary{background:linear-gradient(92deg,var(--cy),var(--vi));color:#04121a;border:none;
+  box-shadow:0 6px 24px rgba(110,231,255,.25)}
+.btn:active{transform:scale(.97)}
+.meta{margin-top:14px;font-size:12.5px;color:var(--mut)}
+section{padding:30px 0 8px}
+h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+.kick{font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--vi);text-transform:uppercase}
+.lede{color:var(--mut);margin:6px 0 16px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px}
+.card h3{margin:0 0 6px;font-size:16.5px;display:flex;gap:9px;align-items:baseline}
+.card h3 .ic{font-size:19px}
+.card p{margin:0;color:var(--mut);font-size:14.5px}
+.grid2{display:grid;grid-template-columns:1fr;gap:0}
+.src{font-size:11.5px;color:var(--mut);vertical-align:super}
+ul.parts{list-style:none;margin:0;padding:0}
+ul.parts li{display:flex;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:14.5px}
+ul.parts li:last-child{border-bottom:none}
+ul.parts .dot{color:var(--cy);font-weight:800}
+ul.parts .pr{margin-left:auto;color:var(--gd);font-weight:600;white-space:nowrap;font-size:13.5px}
+.linkrow{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.linkbtn{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);
+  border-radius:14px;padding:13px 14px;color:var(--txt);font-weight:600;font-size:15px}
+.linkbtn small{display:block;color:var(--mut);font-weight:400;font-size:12.5px;margin-top:1px}
+.linkbtn .arr{margin-left:auto;color:var(--cy)}
+.gap{border:1px solid rgba(255,209,102,.3);background:rgba(255,209,102,.05)}
+.gap h3{color:var(--gd)}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#04121a;
+  background:var(--gd);border-radius:6px;padding:2px 6px;margin-right:7px;vertical-align:2px}
+.tag.ok{background:var(--cy)}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 calc(var(--sab) + 30px);
+  color:var(--mut);font-size:12.5px;text-align:center}
+.note{font-size:13px;color:var(--mut);background:var(--bg2);border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px;margin-top:12px}
+
+/* ---------- VR overlay ---------- */
+#vr{position:fixed;inset:0;z-index:60;background:#000;display:none;
+  padding-top:var(--sat);padding-bottom:var(--sab)}
+#vr.on{display:block}
+#eyes{position:absolute;inset:0;display:flex}
+.eye{flex:1;position:relative;overflow:hidden;perspective:640px;perspective-origin:50% 50%}
+.eye + .eye{border-left:1px solid rgba(255,255,255,.12)}
+.eyeShift{position:absolute;inset:0}
+#eyeL .eyeShift{transform:translateX(-14px)}
+#eyeR .eyeShift{transform:translateX(14px)}
+.cam{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+#vr.pt .cam{opacity:1}
+.scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.vcard{position:absolute;left:-88px;top:-58px;width:176px;min-height:96px;
+  background:rgba(13,20,36,.92);border:1px solid rgba(110,231,255,.4);border-radius:14px;
+  padding:11px 12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.vcard h4{margin:0 0 4px;font-size:14px;color:var(--txt)}
+.vcard p{margin:0;font-size:11px;color:var(--mut);line-height:1.4}
+.vcard.hot{border-color:var(--cy);box-shadow:0 0 22px rgba(110,231,255,.45)}
+.vhint{position:absolute;left:50%;top:50%;width:150px;margin-left:-75px;margin-top:130px;
+  text-align:center;color:var(--mut);font-size:11px;transform:translateZ(1px)}
+#reticle{position:fixed;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;z-index:65;pointer-events:none}
+#reticle .dotc{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--cy)}
+#ring{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(var(--cy) 0deg, rgba(255,255,255,.14) 0deg);
+  -webkit-mask:radial-gradient(circle, transparent 58%, #000 60%);
+  mask:radial-gradient(circle, transparent 58%, #000 60%)}
+#vrbar{position:fixed;left:0;right:0;bottom:calc(var(--sab) + 12px);z-index:66;
+  display:flex;gap:8px;justify-content:center;padding:0 14px;flex-wrap:wrap}
+.vbtn{background:rgba(13,20,36,.9);border:1px solid var(--line);color:var(--txt);
+  font-weight:700;font-size:13.5px;border-radius:12px;padding:10px 15px}
+.vbtn.on{border-color:var(--cy);color:var(--cy)}
+#vrtitle{position:fixed;top:calc(var(--sat) + 10px);left:0;right:0;text-align:center;z-index:66;
+  font-size:12px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;pointer-events:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--card);
+  border-top:1px solid var(--line);border-radius:20px 20px 0 0;
+  padding:16px 18px calc(var(--sab) + 16px);transform:translateY(110%);transition:transform .28s ease;
+  max-height:52%;overflow:auto}
+#sheet.on{transform:translateY(0)}
+#sheet h4{margin:0 0 6px;font-size:18px}
+#sheet p{margin:0 0 14px;color:var(--mut);font-size:14.5px}
+#toast{position:fixed;left:50%;bottom:calc(var(--sab) + 74px);transform:translateX(-50%);z-index:80;
+  background:#131b30;border:1px solid var(--line);color:var(--txt);font-size:13px;
+  padding:9px 14px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:84%}
+#rotate{position:fixed;left:50%;top:calc(var(--sat) + 34px);transform:translateX(-50%);z-index:66;
+  font-size:12px;color:var(--gd);background:rgba(0,0,0,.55);border-radius:10px;padding:5px 10px;display:none;pointer-events:none}
+@media (orientation:portrait){#vr.on #rotate{display:block}}
+@media (min-width:560px){.grid2{grid-template-columns:1fr 1fr;gap:12px}.grid2 .card{margin:0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">MINI PROJECT · IPHONE 15 PRO MAX</span>
+    <h1>The <span class="grad">$5 Apple Vision Pro</span>,<br>pocket edition</h1>
+    <p class="sub">One maker rebuilt phone VR for 2026: 6DoF room tracking, on-device AI hand tracking, passthrough and adjustable optics, on a 3-year-old phone in a 3D-printed shell. This site gives your iPhone a taste of it, right in Safari, and the full plan to build the real thing.</p>
+    <div class="cta">
+      <button class="btn primary" id="enter">🥽 Try the mini VR</button>
+      <a class="btn" href="https://youtu.be/XtNmiTohUcs" rel="noopener">▶ Watch the video</a>
+    </div>
+    <p class="meta">Based on <b>CardboardXR</b> by brenpoly · Apache-2.0 open source · no sign-in, works offline once loaded</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="taste">
+  <span class="kick">Step 1 · Taste it</span>
+  <h2>A mini VR demo in your browser</h2>
+  <p class="lede">Split-screen stereo with gyro head tracking and gaze selection, the same ideas as the real app, squeezed into one web page. Hold the phone up and look around. Stare at a floating card for a second to open it.</p>
+  <div class="note">🥽 Best in the printed viewer or any Google Cardboard. On its own it still works: tap <b>Try the mini VR</b>, allow motion access, and move the phone around. Turn sideways for the real viewer feel. Tap also works if you don't want to stare.</div>
+</section>
+
+<section id="how">
+  <span class="kick">The idea</span>
+  <h2>Four gaps it closes</h2>
+  <p class="lede">Phone VR died in 2019 because it could only track head tilt. Modern phones quietly gained the hardware to fix that. The app puts it to work.</p>
+  <div class="grid2">
+    <div class="card"><h3><span class="ic">🧭</span>6DoF room tracking</h3>
+      <p>ARKit / ARCore visual-inertial SLAM tracks the phone's <i>position</i> as you lean and walk, not just rotation. Old Cardboard was 3DoF: lean forward and the world stayed glued to your face, which made people sick.<a class="src" href="https://github.com/brenpoly/CardboardXR"> src</a></p></div>
+    <div class="card"><h3><span class="ic">🤏</span>AI hand tracking</h3>
+      <p>Google's MediaPipe BlazeHand runs on the phone's neural chip: a palm detector finds your hand, a second model maps 21 3D joints in real time. LiDAR on Pro iPhones measures your hand's true size. Gaze + pinch replaces controllers.<a class="src" href="https://github.com/brenpoly/CardboardXR"> src</a></p></div>
+    <div class="card"><h3><span class="ic">👁️</span>Passthrough + surfaces</h3>
+      <p>The rear camera shows your real room, and AR plane detection finds floors and tables so virtual objects anchor to them, like the Quest and Vision Pro do.<a class="src" href="https://github.com/brenpoly/CardboardXR"> src</a></p></div>
+    <div class="card"><h3><span class="ic">🔥</span>Optics + heat control</h3>
+      <p>45mm Cardboard lenses on a printed diopter wheel to match your eyes. And because heat is the real enemy, a thermal governor steps down AI inference and frame rate before iOS throttles and you feel sick.<a class="src" href="https://youtu.be/XtNmiTohUcs"> src</a></p></div>
+  </div>
+</section>
+
+<section id="build">
+  <span class="kick">Step 2 · Build it</span>
+  <h2>The $5 viewer</h2>
+  <p class="lede">The shell is 3D-printed in one piece, no supports. The whole project and print files are free and open source.</p>
+  <div class="card">
+    <ul class="parts">
+      <li><span class="dot">•</span>45mm biconvex lenses (Google Cardboard v2 spec)<span class="pr">~$5</span></li>
+      <li><span class="dot">•</span>PLA print, TPU grip bumpers optional<span class="pr">filament</span></li>
+      <li><span class="dot">•</span>Hinge pin: a scrap of 1.75mm filament<span class="pr">$0</span></li>
+      <li><span class="dot">•</span>1× M3 screw + nut (diopter wheel)<span class="pr">$0</span></li>
+      <li><span class="dot">•</span>Hair tie to latch the phone door<span class="pr">$0</span></li>
+      <li><span class="dot">•</span>Weather stripping for the face pad<span class="pr">$0</span></li>
+      <li><span class="dot">•</span>Optional: MagSafe ring, strap adapters (Quest 3 / AVP Solo Knit), MagSafe Peltier cooler for the "Pro model"<span class="pr">extras</span></li>
+    </ul>
+    <div class="linkrow">
+      <a class="linkbtn" href="https://makerworld.com/en/models/3511377-mobile-vr-viewer-for-modern-smartphones" rel="noopener">🖨️ <span>Print files on MakerWorld<small>Mobile VR viewer for modern smartphones</small></span><span class="arr">→</span></a>
+      <a class="linkbtn" href="https://brenpoly.github.io/CardboardXR/door-generator/" rel="noopener">📐 <span>Phone door generator<small>Enter the iPhone 15 Pro Max dimensions, get 3MF / STL files made in your browser</small></span><span class="arr">→</span></a>
+    </div>
+    <div class="note">🖨️ The shell prints in one piece on a 256mm plate. The video used a Bambu X1; your P2S has the same 256×256×256mm volume, so it fits. The two-material door (PLA + TPU) used the X1's dual nozzles; on the P2S plain PLA works, or paint on the TPU with your AMS 2 Pro.</div>
+  </div>
+</section>
+
+<section id="app">
+  <span class="kick">Step 3 · Run it</span>
+  <h2>Get the real app</h2>
+  <div class="card"><h3><span class="ic">🤖</span>Android</h3>
+    <p>Grab the APK from <a href="https://github.com/brenpoly/CardboardXR/releases">Releases</a> on an ARCore phone (Android 10+, 64-bit, Vulkan) and open it.</p></div>
+  <div class="card"><h3><span class="ic">🍎</span>iPhone</h3>
+    <p>No App Store download yet: build from source with Unity 6000.6.8f1 and Xcode. A free Apple ID is enough to sign it. One script builds, installs and launches. <a href="https://github.com/brenpoly/CardboardXR">Build guide in the repo</a>.</p></div>
+  <div class="card gap"><h3><span class="tag">GAP</span>Tested on iPhone 15 Pro, not Pro Max</h3>
+    <p>The author tested an iPhone 15 Pro and Pixel 9 Pro. Your 15 Pro Max has the same LiDAR + neural hardware and a bigger, sharper screen, but the app itself hasn't been run on a Max by the author. The door generator covers the viewer fit.</p></div>
+</section>
+
+<section id="honest">
+  <span class="kick">Fine print</span>
+  <h2>What this web demo is not</h2>
+  <div class="card gap"><h3><span class="tag">GAP</span>A taste, not the app</h3>
+    <p>This page gives 3DoF gyro look-around only. No true 6DoF position tracking, no hand tracking (it's gaze-dwell and tap), passthrough is a plain camera feed with no AR blending, and there's no lens-distortion correction matched to your lenses. For the real thing, build the app above.</p></div>
+</section>
+
+<section id="sources">
+  <span class="kick">Receipts</span>
+  <h2>Sources</h2>
+  <div class="linkrow">
+    <a class="linkbtn" href="https://youtu.be/XtNmiTohUcs" rel="noopener">▶ <span>I Built a $5 Apple Vision Pro<small>The video this site is based on</small></span><span class="arr">→</span></a>
+    <a class="linkbtn" href="https://github.com/brenpoly/CardboardXR" rel="noopener">⌥ <span>brenpoly/CardboardXR<small>App source, build scripts, docs · Apache-2.0</small></span><span class="arr">→</span></a>
+    <a class="linkbtn" href="https://brenpoly.github.io/CardboardXR/" rel="noopener">📊 <span>Headset timeline + iPhone architecture<small>The project's own interactive pages</small></span><span class="arr">→</span></a>
+    <a class="linkbtn" href="https://www.reddit.com/r/virtualreality/comments/1xk9n02/" rel="noopener">💬 <span>Author's Reddit post<small>Parts list and discussion, r/virtualreality</small></span><span class="arr">→</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Mini project site built for iPhone 15 Pro Max · facts from the CardboardXR repo, README and video ·<br>
+  not affiliated with the CardboardXR author, Apple or Google
+</footer>
+
+<!-- ============ VR overlay ============ -->
+<div id="vr" role="dialog" aria-label="Mini VR demo">
+  <div id="eyes">
+    <div class="eye" id="eyeL"><video class="cam" id="camL" playsinline muted autoplay></video><div class="eyeShift"><div class="scene" id="sceneL"></div></div></div>
+    <div class="eye" id="eyeR"><video class="cam" id="camR" playsinline muted autoplay></video><div class="eyeShift"><div class="scene" id="sceneR"></div></div></div>
+  </div>
+  <div id="reticle"><div id="ring"></div><div class="dotc"></div></div>
+  <div id="vrtitle">Mini VR · look around · stare to open</div>
+  <div id="rotate">↻ turn sideways for the viewer feel</div>
+  <div id="vrbar">
+    <button class="vbtn" id="btnPT">👁️ Passthrough</button>
+    <button class="vbtn" id="btnRC">◎ Recenter</button>
+    <button class="vbtn" id="btnExit">✕ Exit</button>
+  </div>
+  <div id="sheet"><h4 id="sheetT"></h4><p id="sheetP"></p><button class="vbtn" id="sheetX">Close</button></div>
+  <div id="toast"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var d2r = Math.PI/180;
+
+/* ---------- content ---------- */
+var CARDS = [
+ {yaw:0,   pitch:6,  t:"🧭 6DoF Room Tracking", b:"Lean and walk, the world stays put",
+  d:"ARKit / ARCore visual-inertial SLAM fuses the camera with motion sensors to track the phone's position and rotation in your room. 2015 phone VR only tracked tilt, so leaning forward made people sick. This fixes it."},
+ {yaw:58,  pitch:-4, t:"🤏 AI Hand Tracking", b:"21 joints, on the neural chip",
+  d:"A lightweight palm detector scans the camera feed, then a second MediaPipe model maps 21 3D joints on your fingers, all locally on the phone's NPU. On Pro iPhones, LiDAR measures your hand's real size and distance. Look at a button and pinch to press it."},
+ {yaw:-58, pitch:-6, t:"👁️ Passthrough + Surfaces", b:"Your room becomes the stage",
+  d:"The rear camera feeds a live view of your room while AR plane detection finds floors, tables and ceilings. Virtual objects anchor to real surfaces, so a cube sits on your actual desk."},
+ {yaw:124, pitch:8,  t:"🔭 45mm Optics", b:"$5 lenses, diopter wheel",
+  d:"The same biconvex 45mm lenses Google Cardboard used, still a few dollars online. A printed rack-and-pinion wheel slides them forward and back to match your eyes, no glasses or prescription inserts needed."},
+ {yaw:-124,pitch:10, t:"🔥 Thermal Governor", b:"Heat is the boss fight",
+  d:"SLAM + LiDAR + a neural net + 120Hz stereo makes serious heat. Instead of letting iOS panic-throttle mid-game (instant motion sickness), the app watches the thermal state and smoothly steps down hand-tracking rate and frame cap first. The 'Pro model' snaps on a MagSafe Peltier cooler."},
+ {yaw:180, pitch:-2, t:"🎞️ Stereo Rendering", b:"Cardboard SDK math at 120Hz",
+  d:"Unity only allows one XR loader, and AR Foundation owns it. So the app skips Google's Cardboard plugin and renders its own per-eye views with lens-distortion math ported from the open-source Cardboard SDK, at up to 120 frames per second on ProMotion screens."}
+];
+
+/* ---------- tiny quat kit ---------- */
+function qmul(a,b){return [
+ a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],
+ a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],
+ a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],
+ a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];}
+function qconj(q){return [-q[0],-q[1],-q[2],q[3]];}
+function qnorm(q){var l=Math.hypot(q[0],q[1],q[2],q[3])||1;return [q[0]/l,q[1]/l,q[2]/l,q[3]/l];}
+function qFromEulerYXZ(x,y,z){
+ var c1=Math.cos(x/2),c2=Math.cos(y/2),c3=Math.cos(z/2);
+ var s1=Math.sin(x/2),s2=Math.sin(y/2),s3=Math.sin(z/2);
+ return [s1*c2*c3+c1*s2*s3, c1*s2*c3-s1*c2*s3, c1*c2*s3-s1*s2*c3, c1*c2*c3+s1*s2*s3];}
+function qAxisY(a){return [0,Math.sin(a/2),0,Math.cos(a/2)];}
+function qAxisX(a){return [Math.sin(a/2),0,0,Math.cos(a/2)];}
+function rotVec(q,v){
+ var x=q[0],y=q[1],z=q[2],w=q[3];
+ var tx=2*(y*v[2]-z*v[1]), ty=2*(z*v[0]-x*v[2]), tz=2*(x*v[1]-y*v[0]);
+ return [v[0]+w*tx+(y*tz-z*ty), v[1]+w*ty+(z*tx-x*tz), v[2]+w*tz+(x*ty-y*tx)];}
+function quatToCSSMatrix(q){
+ var x=q[0],y=q[1],z=q[2],w=q[3];
+ var W=[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w),
+        2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w),
+        2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)];
+ // inverse (transpose) rotation for the world, CSS matrix3d is column-major
+ return "matrix3d("+[W[0],W[1],W[2],0, W[3],W[4],W[5],0, W[6],W[7],W[8],0, 0,0,0,1].join(",")+")";
+}
+
+/* ---------- build scenes ---------- */
+var sceneL=document.getElementById("sceneL"), sceneR=document.getElementById("sceneR");
+var cardDirs=[], cardEls=[];
+CARDS.forEach(function(c,i){
+ var a=c.yaw*d2r, p=c.pitch*d2r;
+ var dir=[-Math.cos(p)*Math.sin(a), Math.sin(p), -Math.cos(p)*Math.cos(a)];
+ cardDirs.push(dir);
+ var t="rotateY("+c.yaw+"deg) rotateX("+(-c.pitch)+"deg) translateZ(-560px)";
+ [sceneL,sceneR].forEach(function(sc){
+   var el=document.createElement("div");
+   el.className="vcard"; el.style.transform=t;
+   el.innerHTML='<h4>'+c.t+'</h4><p>'+c.b+'</p>';
+   sc.appendChild(el);
+   if(sc===sceneL) cardEls.push(el);
+ });
+});
+
+/* ---------- state ---------- */
+var vr=document.getElementById("vr"), ring=document.getElementById("ring");
+var sheet=document.getElementById("sheet"), sheetT=document.getElementById("sheetT"), sheetP=document.getElementById("sheetP");
+var toast=document.getElementById("toast");
+var running=false, useMotion=false;
+var qRef=null, qCur=null;
+var dragYaw=0, dragPitch=0;
+var dwellIdx=-1, dwellStart=0, stream=null, raf=0;
+
+function toastMsg(m){toast.textContent=m;toast.style.opacity=1;
+ clearTimeout(toast._t);toast._t=setTimeout(function(){toast.style.opacity=0;},2600);}
+
+function currentQuat(){
+ if(useMotion && qCur){
+   return qRef ? qnorm(qmul(qconj(qRef), qCur)) : qCur;
+ }
+ return qnorm(qmul(qAxisY(dragYaw), qAxisX(dragPitch)));
+}
+
+function frame(){
+ if(!running) return;
+ var q=currentQuat();
+ var m=quatToCSSMatrix(q);
+ sceneL.style.transform=m; sceneR.style.transform=m;
+ var f=rotVec(q,[0,0,-1]);
+ var best=-1, bestDot=Math.cos(10*d2r);
+ for(var i=0;i<cardDirs.length;i++){
+   var d=cardDirs[i], dot=f[0]*d[0]+f[1]*d[1]+f[2]*d[2];
+   if(dot>bestDot){bestDot=dot;best=i;}
+ }
+ var now=performance.now();
+ if(best!==dwellIdx){dwellIdx=best;dwellStart=now;}
+ var prog=0;
+ if(best>=0){
+   prog=Math.min(1,(now-dwellStart)/900);
+   if(prog>=1){openCard(best);dwellStart=now+1e9;}
+ }
+ ring.style.background="conic-gradient(var(--cy) "+(prog*360)+"deg, rgba(255,255,255,.14) 0deg)";
+ cardEls.forEach(function(el,i){el.classList.toggle("hot",i===best);});
+ raf=requestAnimationFrame(frame);
+}
+
+function openCard(i){
+ sheetT.textContent=CARDS[i].t; sheetP.textContent=CARDS[i].d;
+ sheet.classList.add("on");
+}
+document.getElementById("sheetX").addEventListener("click",function(){
+ sheet.classList.remove("on");dwellIdx=-1;dwellStart=performance.now();
+});
+
+/* ---------- sensors ---------- */
+function orientAngle(){
+ var a=(screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(window.orientation||0);
+ return a;
+}
+function onOrient(e){
+ if(e.alpha===null&&e.beta===null&&e.gamma===null)return;
+ var q=qFromEulerYXZ((e.beta||0)*d2r,(e.alpha||0)*d2r,-(e.gamma||0)*d2r);
+ var h=-orientAngle()*d2r/2;
+ qCur=qnorm(qmul([0,0,Math.sin(h),Math.cos(h)],q));
+ useMotion=true;
+}
+
+/* drag fallback */
+var dragging=false,lx=0,ly=0,moved=0;
+vr.addEventListener("pointerdown",function(e){dragging=true;moved=0;lx=e.clientX;ly=e.clientY;});
+vr.addEventListener("pointermove",function(e){
+ if(!dragging)return;
+ var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+ moved+=Math.abs(dx)+Math.abs(dy);
+ if(!useMotion){
+   dragYaw+=dx*0.0035;
+   dragPitch=Math.max(-1.2,Math.min(1.2,dragPitch+dy*0.0035));
+ }
+});
+vr.addEventListener("pointerup",function(){
+ dragging=false;
+ if(moved<8 && dwellIdx>=0 && !sheet.classList.contains("on")) openCard(dwellIdx);
+});
+
+/* ---------- passthrough ---------- */
+document.getElementById("btnPT").addEventListener("click",function(){
+ var btn=this;
+ if(stream){
+   stream.getTracks().forEach(function(t){t.stop();});stream=null;
+   vr.classList.remove("pt");btn.classList.remove("on");return;
+ }
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   toastMsg("Camera not available in this browser");return;
+ }
+ navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false})
+ .then(function(s){
+   stream=s;
+   document.getElementById("camL").srcObject=s;
+   document.getElementById("camR").srcObject=s;
+   vr.classList.add("pt");btn.classList.add("on");
+ })
+ .catch(function(){toastMsg("Camera blocked — allow it in Safari settings to use passthrough");});
+});
+
+document.getElementById("btnRC").addEventListener("click",function(){
+ if(useMotion&&qCur)qRef=qCur;
+ dragYaw=0;dragPitch=0;
+ toastMsg("Centered");
+});
+
+function closeVR(){
+ running=false;cancelAnimationFrame(raf);
+ vr.classList.remove("on");
+ sheet.classList.remove("on");
+ if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;vr.classList.remove("pt");
+   document.getElementById("btnPT").classList.remove("on");}
+ window.removeEventListener("deviceorientation",onOrient);
+ document.body.style.overflow="";
+}
+document.getElementById("btnExit").addEventListener("click",closeVR);
+
+document.getElementById("enter").addEventListener("click",function(){
+ var start=function(){
+   vr.classList.add("on");
+   document.body.style.overflow="hidden";
+   running=true;qRef=null;dwellIdx=-1;
+   window.addEventListener("deviceorientation",onOrient);
+   frame();
+   setTimeout(function(){
+     if(!useMotion)toastMsg("Motion unavailable — drag to look around, tap a card to open");
+     else toastMsg("Look around. Stare at a card to open it.");
+   },700);
+ };
+ if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+   DeviceOrientationEvent.requestPermission().then(function(r){
+     if(r!=="granted")toastMsg("Motion not allowed — drag mode on");
+     start();
+   }).catch(function(){start();});
+ }else{start();}
+});
+})();
+</script>
+</body>
+</html>
